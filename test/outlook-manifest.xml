@@ -2,7 +2,7 @@
 <!--
   Outlook-Add-in des Tools (Lastenheft 10.1, 12.12). Eigenes Add-in-Manifest, weil nur dieses
   auch in Outlook auf dem Smartphone läuft (Konzept Abschnitt 1).
-  Vorlage: https://giccmobility.github.io/aufgabentool-web/test, 0.5.0.0, GICC Aufgabentool und Aufgabentool setzt `npm run manifest` ein; Name und Kurzname
+  Vorlage: https://giccmobility.github.io/aufgabentool-web/test, 0.6.0.0, GICC Aufgabentool und Aufgabentool setzt `npm run manifest` ein; Name und Kurzname
   kommen aus package.json (productName, kurzname). Das fertige outlook/manifest.xml
   lädt ein Administrator im Microsoft-365-Admin-Center hoch (docs/EINRICHTUNG.md, Schritt 8).
 -->
@@ -12,7 +12,7 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>f93b17a5-58a3-4f1d-b4dd-235634ac4b3d</Id>
-  <Version>0.5.0.0</Version>
+  <Version>0.6.0.0</Version>
   <ProviderName>GICC Mobility GmbH</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="GICC Aufgabentool"/>
