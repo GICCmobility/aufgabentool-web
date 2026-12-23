@@ -2,7 +2,7 @@
 <!--
   Outlook-Add-in des Tools (Lastenheft 10.1, 12.12). Eigenes Add-in-Manifest, weil nur dieses
   auch in Outlook auf dem Smartphone läuft (Konzept Abschnitt 1).
-  Vorlage: https://giccmobility.github.io/aufgabentool-web/test, 0.7.0.0, GICC Aufgabentool und Aufgabentool setzt `npm run manifest` ein; Name und Kurzname
+  Vorlage: https://giccmobility.github.io/aufgabentool-web/test, 0.8.0.0, GICC Aufgabentool und Aufgabentool setzt `npm run manifest` ein; Name und Kurzname
   kommen aus package.json (productName, kurzname). Das fertige outlook/manifest.xml
   lädt ein Administrator im Microsoft-365-Admin-Center hoch (docs/EINRICHTUNG.md, Schritt 8).
 -->
@@ -12,7 +12,7 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>f93b17a5-58a3-4f1d-b4dd-235634ac4b3d</Id>
-  <Version>0.7.0.0</Version>
+  <Version>0.8.0.0</Version>
   <ProviderName>GICC Mobility GmbH</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="GICC Aufgabentool"/>
@@ -45,10 +45,13 @@
       </DesktopSettings>
     </Form>
   </FormSettings>
-  <Permissions>ReadItem</Permissions>
+  <!-- ReadWriteItem: nur, um eine neue Mail als Entwurf zu speichern, bevor sie verknüpft wird (10.23) -->
+  <Permissions>ReadWriteItem</Permissions>
   <Rule xsi:type="RuleCollection" Mode="Or">
     <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
     <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+    <Rule xsi:type="ItemIs" ItemType="Appointment" FormType="Read"/>
+    <Rule xsi:type="ItemIs" ItemType="Appointment" FormType="Edit"/>
   </Rule>
   <DisableEntityHighlighting>false</DisableEntityHighlighting>
 
@@ -62,6 +65,8 @@
       <Hosts>
         <Host xsi:type="MailHost">
           <DesktopFormFactor>
+            <!-- auch in freigegebenen Postfächern und Ordnern, z. B. den Projektpostfächern -->
+            <SupportsSharedFolders>true</SupportsSharedFolders>
             <ExtensionPoint xsi:type="MessageReadCommandSurface">
               <OfficeTab id="TabDefault">
                 <Group id="grpGiccLesen">
@@ -90,6 +95,50 @@
                 <Group id="grpGiccSchreiben">
                   <Label resid="Gruppe.Label"/>
                   <Control xsi:type="Button" id="btnGiccSchreiben">
+                    <Label resid="Knopf.Label"/>
+                    <Supertip>
+                      <Title resid="Knopf.Label"/>
+                      <Description resid="Knopf.Tipp"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16"/>
+                      <bt:Image size="32" resid="Icon.32"/>
+                      <bt:Image size="80" resid="Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Seitenbereich.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+            <ExtensionPoint xsi:type="AppointmentOrganizerCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="grpGiccTerminEigen">
+                  <Label resid="Gruppe.Label"/>
+                  <Control xsi:type="Button" id="btnGiccTerminEigen">
+                    <Label resid="Knopf.Label"/>
+                    <Supertip>
+                      <Title resid="Knopf.Label"/>
+                      <Description resid="Knopf.Tipp"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16"/>
+                      <bt:Image size="32" resid="Icon.32"/>
+                      <bt:Image size="80" resid="Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Seitenbereich.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+            <ExtensionPoint xsi:type="AppointmentAttendeeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="grpGiccTerminTeilnahme">
+                  <Label resid="Gruppe.Label"/>
+                  <Control xsi:type="Button" id="btnGiccTerminTeilnahme">
                     <Label resid="Knopf.Label"/>
                     <Supertip>
                       <Title resid="Knopf.Label"/>
